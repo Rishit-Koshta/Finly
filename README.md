@@ -1,186 +1,230 @@
-# 💰 Finly — Personal Finance Tracker
+# 💰 Finly — AI-Powered Personal Finance Assistant
 
-**Finly** is a full-stack personal finance management application designed to help users track their income and expenses, manage category-wise budgets, analyze spending patterns, and receive AI-powered financial insights.
+**Finly** is a full-stack personal finance management application that helps users track income and expenses, manage category-wise budgets, analyze spending patterns, and receive AI-powered financial insights.
 
-The application is built with a **React + Vite frontend** and a **Spring Boot backend**, with **MongoDB** for data persistence and **JWT-based authentication** for securing user accounts.
+Built with **React, Spring Boot, MongoDB, Python FastAPI, and Groq APIs**, Finly combines traditional financial tracking with an AI assistant that can analyze financial records, answer natural-language questions, and maintain conversational context across saved chats.
 
 ---
 
 ## ✨ Features
 
-* 🔐 Secure user registration and login
-* 🔑 JWT-based authentication
-* 💰 Income and expense tracking
-* 🧾 Complete transaction CRUD operations
-* 🏷️ Transaction categorization
-* 🎯 Category-wise monthly budgets
-* 📊 Financial analytics dashboard
-* 📈 Monthly income and expense analysis
-* 📉 Daily expense trends
-* 🥧 Category-wise spending visualization
-* 🤖 AI-powered financial insights
-* 🔮 Monthly spending projections
-* 💡 AI-based budget suggestions
-* 📱 Responsive user interface
-* 🔔 Toast-based notifications
-* 🛡️ Input validation and error handling
+### 💸 Personal Finance Management
+- Secure user registration and login
+- JWT-based authentication
+- Income and expense tracking
+- Complete transaction CRUD operations
+- Transaction categorization
+- Category-wise monthly budgets
+- Budget utilization tracking
+
+### 📊 Financial Analytics
+- Monthly income and expense summaries
+- Current balance calculation
+- Category-wise spending analysis
+- Daily expense trends
+- Monthly financial comparisons
+- Spending projections
+- Budget utilization insights
+
+### 🤖 AI-Powered Financial Assistant
+- Natural-language financial queries
+- AI-generated financial summaries
+- Spending predictions based on transaction history
+- Personalized budget suggestions
+- Context-aware conversations using RAG
+- Retrieval of relevant financial records
+- Persistent chat history and saved conversations
+- Chat pagination for browsing previous messages
+
+### 🛡️ Application Features
+- Responsive React interface
+- Protected routes and APIs
+- Input validation and exception handling
+- Persistent user-specific financial data
+- MongoDB-backed chat storage
 
 ---
 
-# 🏗️ Architecture
+## 🏗️ System Architecture
 
-```
-┌─────────────────────────────────────────┐
-│              React Frontend             │
-│             Vite + Tailwind              │
-│                                         │
-│  Landing │ Auth │ Dashboard │ Analytics │
-│  Transactions │ Budgets │ AI Insights   │
-└────────────────────┬────────────────────┘
-                     │
-                     │ REST API
-                     │ JWT
-                     ▼
-┌─────────────────────────────────────────┐
-│           Spring Boot Backend           │
-│                                         │
-│  Controllers → Services → Repositories  │
-│       │           │            │         │
-│       │           │            └──────┐  │
-│       │           │                   │  │
-│       │           ▼                   ▼  │
-│       │      Business Logic         MongoDB
-│       │                               │
-│       ▼                               │
-│  JWT Authentication                   │
-│                                         │
-│  Analytics │ AI │ Insights │ Validation │
-└────────────────────┬────────────────────┘
-                     │
-          ┌──────────┴──────────┐
-          ▼                     ▼
-    ┌─────────────┐       ┌─────────────┐
-    │   MongoDB   │       │  AI Services │
-    │  Database   │       │   / APIs     │
-    └─────────────┘       └─────────────┘
+```text
+                   ┌─────────────────────────┐
+                   │      React Frontend     │
+                   │                         │
+                   │ Dashboard | Analytics   │
+                   │ Transactions | Budgets  │
+                   │ AI Assistant | Chat     │
+                   └────────────┬────────────┘
+                                │
+                         REST API + JWT
+                                │
+                                ▼
+                   ┌─────────────────────────┐
+                   │     Spring Boot API     │
+                   │                         │
+                   │ Controllers             │
+                   │ Services                │
+                   │ Repositories            │
+                   │ Security & JWT          │
+                   │ Financial Analytics     │
+                   └────────────┬────────────┘
+                                │
+                 ┌──────────────┼──────────────┐
+                 │              │              │
+                 ▼              ▼              ▼
+          ┌────────────┐ ┌────────────┐ ┌──────────────┐
+          │  MongoDB   │ │ Python     │ │  Groq API    │
+          │            │ │ FastAPI    │ │              │
+          │ Users      │ │            │ │ LLM Response │
+          │ Transactions│ │ TF-IDF    │ │ Generation   │
+          │ Budgets    │ │ Retrieval  │ │              │
+          │ Chat Data  │ │ Similarity │ │              │
+          └────────────┘ └─────┬──────┘ └──────────────┘
+                               │
+                               ▼
+                       Relevant Context
 ```
 
 ---
 
-# 🧩 System Components
+## 🧩 System Components
 
-## Frontend
+### 1. Frontend
 
 The frontend is developed using:
 
-* React
-* Vite
-* Tailwind CSS
-* Axios
-* React Router
-* Lucide React
+| Technology | Purpose |
+|---|---|
+| React | UI Framework |
+| Vite | Frontend Build Tool |
+| Tailwind CSS | Styling |
+| Axios | HTTP Client |
+| React Router | Client-side Routing |
+| Lucide React | Icons |
+| JavaScript | Frontend Development |
 
-It communicates with the Spring Boot backend through REST APIs.
+The frontend communicates with the Spring Boot backend through REST APIs.
 
-The frontend is organized into API clients, contexts, reusable components, and page-level components.
+It is organized into reusable components, API clients, contexts, and page-level components.
+
+### 2. Spring Boot Backend
+
+The backend is developed using **Java and Spring Boot**, following a layered architecture.
+
+```text
+             Controller
+                  │
+                  ▼
+               Service
+                  │
+                  ▼
+              Repository
+                  │
+                  ▼
+                MongoDB
+```
+
+**Responsibilities:**
+- REST API development
+- User authentication and authorization
+- Transaction management
+- Budget management
+- Financial analytics
+- AI request orchestration
+- Chat session and message management
+- Input validation and exception handling
+
+### 3. Python FastAPI Retrieval Service
+
+Finly uses a separate Python FastAPI service for custom text vectorization and context retrieval.
+
+Instead of depending on a pretrained neural embedding model, the retrieval pipeline uses **TF-IDF (Term Frequency-Inverse Document Frequency)** to convert financial records and conversational content into numerical vectors.
+
+**Responsibilities:**
+- Text preprocessing and vectorization
+- TF-IDF feature generation
+- Similarity-based document retrieval
+- Identifying relevant financial and conversational context
+- Returning retrieved context to the backend
+
+This approach provides a lightweight retrieval mechanism without requiring a dedicated embedding model.
+
+### 4. Groq LLM Integration
+
+Finly integrates Groq APIs for language generation.
+
+The retrieved financial and conversational context is supplied to the LLM to generate relevant responses.
+
+**Responsibilities:**
+- Natural-language response generation
+- Financial question answering
+- Context-aware conversational responses
+- Personalized financial explanations
 
 ---
 
-## Backend
-
-The backend is developed using **Spring Boot** and follows a layered architecture:
-
-```
-Controller
-    │
-    ▼
-Service
-    │
-    ▼
-Repository
-    │
-    ▼
-MongoDB
-```
-
-Additional layers handle:
-
-* Authentication
-* JWT processing
-* Validation
-* DTOs
-* Exception handling
-* Analytics
-* AI functionality
-* Application configuration
-
-The backend source is organized into dedicated packages for `controller`, `services`, `repository`, `entity`, `dto`, `security`, `analytics`, `ai`, `configs`, and `exceptions`.
-
----
-
-# 🔐 Authentication
+## 🔐 Authentication
 
 Finly uses **JWT-based authentication** to secure user-specific resources.
 
-The authentication flow is:
+The authentication flow:
 
-```
-User
-  │
-  │ Login / Register
-  ▼
-Authentication API
-  │
-  ▼
-JWT Token
-  │
-  ▼
-Frontend
-  │
-  │ Authorization: Bearer <token>
-  ▼
-Protected API
-  │
-  ▼
-JWT Validation
-  │
-  ▼
-Controller
-  │
-  ▼
-User-specific Data
+```text
+       User
+         │
+         │ Login / Register
+         ▼
+    Authentication API
+         │
+         ▼
+      JWT Token
+         │
+         ▼
+    React Frontend
+         │
+         │ Authorization: Bearer <token>
+         ▼
+    Protected API
+         │
+         ▼
+    JWT Validation
+         │
+         ▼
+    Controller
+         │
+         ▼
+    User-specific Data
 ```
 
-JWT functionality is implemented using the JJWT library, while Spring Security cryptography support is used for password/security-related operations.
+JWT functionality is implemented using the JJWT library, with Spring Security handling security-related operations.
 
 ---
 
-# 💸 Transaction Management
+## 💸 Transaction Management
 
-Users can manage their financial transactions.
+Users can manage their financial transactions through dedicated APIs.
 
-### Supported operations
+**Supported operations:**
+- Create transactions
+- View transactions
+- Update transactions
+- Delete transactions
+- Filter transactions
+- Categorize transactions
+- Track income
+- Track expenses
 
-* Create transaction
-* View transactions
-* Update transaction
-* Delete transaction
-* Filter transactions
-* Categorize transactions
-* Track income
-* Track expenses
-
-The transaction system forms the foundation for the application's analytics and AI insight features.
+Transaction records also serve as the primary data source for financial analytics and AI-powered insights.
 
 ---
 
-# 🎯 Budget Management
+## 🎯 Budget Management
 
 Finly allows users to create monthly spending limits for individual categories.
 
-Example:
+**Example:**
 
-```
+```text
 Food
 ├── Monthly Limit: ₹10,000
 ├── Current Spending: ₹7,500
@@ -188,123 +232,192 @@ Food
 ```
 
 Users can:
-
-* Create budgets
-* Update budgets
-* Delete budgets
-* Track spending against limits
-* Monitor category-wise budget usage
-
----
-
-# 📊 Financial Analytics
-
-The analytics section converts raw transaction data into useful financial information.
-
-### Analytics include
-
-* Monthly income
-* Monthly expenses
-* Net balance
-* Category-wise spending
-* Daily expense trends
-* Monthly comparisons
-* Budget utilization
-
-The frontend provides visualizations such as:
-
-```
-Income vs Expenses
-
-Category Spending
-
-Daily Expense Trend
-
-Budget Utilization
-```
-
-The current frontend exposes a dedicated `/analytics` route with monthly summaries, category breakdowns, daily expense trends, and month/year selection.
+- Create budgets
+- Update budgets
+- Delete budgets
+- Track spending against limits
+- Monitor category-wise budget utilization
 
 ---
 
-# 🤖 AI-Powered Financial Insights
+## 📊 Financial Analytics
 
-Finly includes an AI-powered insights section designed to help users understand their financial behavior.
+The analytics module transforms transaction records into useful financial information.
 
-The AI functionality includes:
+**Analytics include:**
+- Monthly income
+- Monthly expenses
+- Net balance
+- Category-wise spending
+- Daily expense trends
+- Monthly comparisons
+- Budget utilization
 
-* Natural-language financial questions
-* Category trend analysis
-* Monthly spending projections
-* Budget recommendations
-* Personalized financial insights
-
-Example workflow:
-
-```
-User
-  │
-  │ "How much am I spending on food?"
-  ▼
-AI Insights API
-  │
-  ▼
-Financial Data
-  │
-  ▼
-Analysis
-  │
-  ▼
-AI-generated Insight
-  │
-  ▼
-React UI
-```
-
-The frontend currently exposes an `/insights` page backed by `/api/ai/ask` and `/api/insights/*`.
+The frontend provides visualizations for understanding spending patterns and monitoring financial activity.
 
 ---
 
-# 🛠️ Technology Stack
+## 🤖 AI-Powered Financial Assistant
 
-## Backend
+Finly includes an AI assistant that uses financial records and conversational context to provide personalized responses.
 
-| Technology          | Purpose                       |
-| ------------------- | ----------------------------- |
-| Java 17             | Programming Language          |
-| Spring Boot         | Backend Framework             |
-| Spring Web MVC      | REST APIs                     |
-| Spring WebFlux      | Reactive HTTP support         |
-| Spring Data MongoDB | Database Integration          |
-| MongoDB             | Database                      |
-| Spring Validation   | Input Validation              |
-| JWT                 | Authentication                |
-| JJWT                | JWT Token Handling            |
-| Lombok              | Boilerplate Reduction         |
-| Spring Mail         | Email Functionality           |
-| Maven               | Build & Dependency Management |
+### 1. Financial Summaries and Predictions
 
-The backend's Maven configuration currently targets Java 17 and includes MongoDB, web, validation, JWT, mail, Lombok, and related dependencies.
+The application analyzes income and expense records stored in MongoDB to generate:
 
----
+- AI-powered financial summaries
+- Spending pattern analysis
+- Monthly spending projections
+- Personalized budget suggestions
+- Financial insights based on transaction history
 
-## Frontend
+### 2. Retrieval-Augmented Generation (RAG)
 
-| Technology   | Purpose              |
-| ------------ | -------------------- |
-| React        | UI Framework         |
-| Vite         | Frontend Build Tool  |
-| Tailwind CSS | Styling              |
-| Axios        | HTTP Client          |
-| React Router | Client-side Routing  |
-| Lucide React | Icons                |
-| JavaScript   | Frontend Development |
+Finly implements a custom RAG pipeline to provide relevant context to the language model before generating an answer.
 
----
+**Retrieval workflow:**
 
-# 📂 Project Structure
-
+```text
+       User Query
+            │
+            ▼
+      Spring Boot API
+            │
+            ▼
+      Python FastAPI
+            │
+            ▼
+      Text Preprocessing
+            │
+            ▼
+       TF-IDF Vectorization
+            │
+            ▼
+      Similarity Calculation
+            │
+            ▼
+     Relevant Context Retrieval
+            │
+            ▼
+       Spring Boot Backend
+            │
+            ▼
+          Groq API
+            │
+            ▼
+      Context-aware Response
+            │
+            ▼
+       React Frontend
 ```
+
+**Key implementation details:**
+- Uses TF-IDF to represent text as numerical feature vectors.
+- Applies similarity-based retrieval to identify relevant context.
+- Retrieves relevant financial records and conversational information.
+- Supplies retrieved context to the LLM for grounded response generation.
+- Uses Python FastAPI to separate retrieval functionality from the main backend.
+
+### 3. Persistent Conversational Memory
+
+Finly maintains chat history using MongoDB-backed persistence.
+
+**Features:**
+- Saved chat sessions
+- Persistent user conversations
+- Message storage
+- Context from previous conversations
+- Paginated message retrieval
+- Ability to resume previous chats
+
+This allows users to continue previous conversations without losing their chat history.
+
+---
+
+## 🔄 AI Chat Request Flow
+
+```text
+       User
+         │
+         ▼
+    React Chat UI
+         │
+         ▼
+    Spring Boot API
+         │
+         ├──────────────► MongoDB
+         │                Retrieve Chat History
+         │
+         ▼
+    Python FastAPI
+         │
+         ▼
+    TF-IDF Retrieval
+         │
+         ▼
+    Relevant Financial Context
+         │
+         ▼
+      Groq API
+         │
+         ▼
+    AI-generated Response
+         │
+         ▼
+    MongoDB
+    Save Conversation
+         │
+         ▼
+    React Chat UI
+```
+
+---
+
+## 🛠️ Technology Stack
+
+### Backend
+
+| Technology | Purpose |
+|---|---|
+| Java 17 | Programming Language |
+| Spring Boot | Backend Framework |
+| Spring Web MVC | REST API Development |
+| Spring Data MongoDB | Database Integration |
+| MongoDB | Document Database |
+| Spring Security | Security |
+| JWT / JJWT | Authentication |
+| Spring Validation | Input Validation |
+| Lombok | Boilerplate Reduction |
+| Maven | Build & Dependency Management |
+
+### AI & Retrieval
+
+| Technology | Purpose |
+|---|---|
+| Python | Retrieval Service Development |
+| FastAPI | Retrieval API |
+| TF-IDF | Text Vectorization |
+| Similarity Search | Relevant Context Retrieval |
+| Groq API | LLM Inference |
+| MongoDB | Financial Records and Chat Persistence |
+
+### Frontend
+
+| Technology | Purpose |
+|---|---|
+| React | UI Framework |
+| Vite | Frontend Build Tool |
+| Tailwind CSS | Styling |
+| Axios | HTTP Client |
+| React Router | Client-side Routing |
+| Lucide React | Icons |
+| JavaScript | Frontend Development |
+
+---
+
+## 📂 Project Structure
+
+```text
 Finly/
 │
 ├── Finly-backend/
@@ -346,414 +459,253 @@ Finly/
 │   ├── vite.config.js
 │   └── index.html
 │
+├── ai-retrieval/
+│   ├── app/
+│   ├── requirements.txt
+│   └── ...
+│
 └── README.md
 ```
 
 ---
 
-# 📁 Frontend Structure
+## 🌐 Application Routes
 
-```
-src/
-│
-├── api/
-│   ├── auth
-│   ├── transactions
-│   ├── budgets
-│   ├── analytics
-│   └── insights
-│
-├── components/
-│   ├── Layout
-│   ├── Panel
-│   ├── Amount
-│   ├── ProgressRule
-│   └── Forms
-│
-├── context/
-│   ├── AuthContext
-│   └── ToastContext
-│
-└── pages/
-    ├── Home
-    ├── Login
-    ├── Register
-    ├── Dashboard
-    ├── Transactions
-    ├── Budgets
-    ├── Analytics
-    └── Insights
-```
+### Public Routes
 
-The repository's frontend README describes these API, context, component, and page layers directly.
-
----
-
-# 🌐 Application Routes
-
-## Public Routes
-
-| Route       | Description       |
-| ----------- | ----------------- |
-| `/`         | Landing Page      |
-| `/login`    | User Login        |
+| Route | Description |
+|---|---|
+| `/` | Landing Page |
+| `/login` | User Login |
 | `/register` | User Registration |
 
-## Protected Routes
+### Protected Routes
 
-| Route           | Description            |
-| --------------- | ---------------------- |
-| `/dashboard`    | Financial Overview     |
+| Route | Description |
+|---|---|
+| `/dashboard` | Financial Overview |
 | `/transactions` | Transaction Management |
-| `/budgets`      | Budget Management      |
-| `/analytics`    | Financial Analytics    |
-| `/insights`     | AI Financial Insights  |
-
-The current frontend defines these routes and protects the user-specific application areas behind authentication.
+| `/budgets` | Budget Management |
+| `/analytics` | Financial Analytics |
+| `/insights` | AI Financial Assistant |
 
 ---
 
-# 📊 Dashboard
+## ⚙️ Setup & Installation
 
-The dashboard provides an overview of the user's financial health.
-
-It includes:
-
-* Total income
-* Total expenses
-* Current balance
-* Recent transactions
-* Budget status
-* Category spending information
-
-Example:
-
-```
-┌──────────────────────────────────────────┐
-│              FINANCIAL DASHBOARD         │
-├──────────────────────────────────────────┤
-│                                          │
-│  Income        Expenses       Balance    │
-│  ₹50,000       ₹32,000        ₹18,000    │
-│                                          │
-├──────────────────────────────────────────┤
-│              Recent Transactions         │
-│                                          │
-│  Salary              +₹50,000            │
-│  Food                 -₹2,000            │
-│  Shopping             -₹5,000            │
-│                                          │
-└──────────────────────────────────────────┘
-```
-
----
-
-# 🔄 Application Flow
-
-A typical authenticated request follows:
-
-```
-User
-  │
-  ▼
-React Frontend
-  │
-  │ Axios + JWT
-  ▼
-Spring Boot REST API
-  │
-  ▼
-Security / JWT Filter
-  │
-  ▼
-Controller
-  │
-  ▼
-Service Layer
-  │
-  ▼
-Repository
-  │
-  ▼
-MongoDB
-```
-
-The response then travels back through the same application layers to the frontend.
-
----
-
-# 🗄️ Database
-
-Finly uses **MongoDB** as its primary database.
-
-MongoDB is accessed through **Spring Data MongoDB**.
-
-The application follows a document-oriented persistence model suitable for storing:
-
-* Users
-* Transactions
-* Budgets
-* Financial information
-* Analytics-related data
-
-The backend Maven configuration explicitly includes Spring Boot MongoDB support and Spring Data MongoDB.
-
----
-
-# ⚙️ Setup & Installation
-
-## Prerequisites
+### Prerequisites
 
 Make sure you have installed:
 
-* Java 17+
-* Maven
-* Node.js
-* npm
-* MongoDB
+- Java 17+
+- Maven
+- Node.js
+- npm
+- Python 3.10+
+- MongoDB
 
----
+You will also need a Groq API key for AI response generation.
 
-# 1. Clone the Repository
+### 1. Clone the Repository
 
-```
+```bash
 git clone https://github.com/Rishit-Koshta/Finly.git
 
 cd Finly
 ```
 
----
+### 2. Configure MongoDB
 
-# 2. Configure MongoDB
-
-Make sure MongoDB is running locally or provide a MongoDB connection string for your environment.
+Make sure MongoDB is running locally or provide a MongoDB connection string.
 
 Example:
 
-```
+```text
 mongodb://localhost:27017/finly
 ```
 
-Configure the database connection in the backend application's configuration.
+Configure the database connection in the backend application configuration.
 
----
+### 3. Configure Environment Variables
 
-# 3. Start the Backend
+Set the required environment variables for the backend and AI services.
 
-Navigate to:
+Example:
 
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GROQ_API_KEY=your_groq_api_key
+AI_RETRIEVAL_BASE_URL=http://localhost:8001
 ```
+
+Use the variable names expected by your application configuration.
+
+**Never commit actual API keys, passwords, or secrets to GitHub.**
+
+### 4. Start the Backend
+
+Navigate to the backend directory:
+
+```bash
 cd Finly-backend
 ```
 
 Run using Maven:
 
-```
+**Linux/macOS:**
+```bash
 ./mvnw spring-boot:run
 ```
 
-### Windows
-
-```
+**Windows:**
+```bash
 mvnw.cmd spring-boot:run
 ```
 
-The backend will start on its configured Spring Boot port.
+### 5. Start the Python Retrieval Service
 
----
+Open another terminal and navigate to the AI retrieval service directory.
 
-# 4. Start the Frontend
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start FastAPI using Uvicorn:
+
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
+```
+
+### 6. Start the Frontend
 
 Open another terminal:
 
-```
+```bash
 cd Finly-frontend
 ```
 
 Install dependencies:
 
-```
+```bash
 npm install
 ```
 
 Start the development server:
 
-```
+```bash
 npm run dev
 ```
 
-The frontend runs at:
+The frontend will be available at:
 
-```
+```text
 http://localhost:5173
 ```
 
-The frontend is configured to use `http://localhost:8080` as the default backend API base URL.
+The backend and retrieval service must also be running for their respective features to work.
 
 ---
 
-# 🔑 Environment Configuration
+## 🔌 Important Ports
 
-Do not commit sensitive credentials such as:
-
-* JWT secrets
-* MongoDB credentials
-* Email credentials
-* AI API keys
-* Other private configuration
-
-Use environment variables or local configuration files for secrets.
-
-Example:
-
-```
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret
-AI_API_KEY=your_api_key
-```
+| Component | Port |
+|---|---:|
+| React Frontend | `5173` |
+| Spring Boot Backend | `8080` |
+| Python FastAPI Retrieval Service | `8001` |
+| MongoDB | `27017` |
 
 ---
 
-# 🔒 Security Considerations
+## 🔒 Security Considerations
 
-Finly implements authentication and authorization using JWT.
+Finly implements authentication and security practices to protect user-specific financial information.
 
-Important security practices include:
+- Password hashing
+- JWT-based authentication
+- Protected API routes
+- Token validation
+- Input validation
+- Exception handling
+- Environment-based secret management
 
-* Password hashing
-* JWT-based authentication
-* Protected API routes
-* Token validation
-* Input validation
-* Exception handling
-* Environment-based secrets
-
-For production deployment, secrets should never be hardcoded in source code.
+API keys and database credentials should always be stored outside source code.
 
 ---
 
-# 🧠 Core Concepts Demonstrated
+## 🧠 Core Concepts Demonstrated
 
-This project demonstrates practical implementation of:
-
-* Full-Stack Development
-* REST API Design
-* Spring Boot
-* Spring Security Concepts
-* JWT Authentication
-* MongoDB
-* Spring Data MongoDB
-* Layered Architecture
-* DTO Pattern
-* Repository Pattern
-* Service Layer
-* Input Validation
-* Exception Handling
-* React
-* API Integration
-* Financial Analytics
-* AI Integration
-* Responsive UI Design
+- Full-Stack Development
+- REST API Design
+- Spring Boot
+- Spring Security
+- JWT Authentication
+- MongoDB
+- Spring Data MongoDB
+- Layered Architecture
+- DTO and Repository Patterns
+- Python FastAPI
+- TF-IDF Vectorization
+- Similarity-Based Retrieval
+- Retrieval-Augmented Generation (RAG)
+- LLM API Integration
+- Conversational Memory
+- Financial Analytics
+- Persistent Chat Management
+- React Frontend Development
 
 ---
 
-# 🎯 Learning Objectives
+## 🏆 Project Highlights
 
-The project was developed to gain hands-on experience with:
+### 💸 Full-Stack Financial Management
 
-* Building a complete full-stack application
-* Designing REST APIs
-* Implementing JWT authentication
-* Working with MongoDB
-* Building secure backend services
-* Connecting React with Spring Boot
-* Designing financial dashboards
-* Performing financial data analysis
-* Integrating AI-powered features
-* Managing application state
-* Structuring a scalable frontend
-* Implementing clean backend architecture
+Developed a finance management application with transaction tracking, category-based budgets, and financial analytics.
 
----
+### 🤖 Custom RAG Implementation
 
-# 🚀 Future Improvements
+Built a Python-based retrieval pipeline using TF-IDF vectorization and similarity search to retrieve relevant financial and conversational context without relying on a pretrained embedding model.
 
-Potential improvements include:
+### 🧠 Context-Aware AI Assistant
 
-* [ ] Redis caching
-* [ ] Refresh token rotation
-* [ ] Role-based access control
-* [ ] Two-factor authentication
-* [ ] Advanced financial reports
-* [ ] Export transactions to CSV/PDF
-* [ ] Recurring transactions
-* [ ] Recurring budgets
-* [ ] Investment portfolio tracking
-* [ ] Bank account integration
-* [ ] Email notifications
-* [ ] Push notifications
-* [ ] Advanced AI financial assistant
-* [ ] AI-based anomaly detection
-* [ ] Spending prediction
-* [ ] Docker deployment
-* [ ] CI/CD using GitHub Actions
-* [ ] Cloud deployment
-* [ ] Automated integration tests
-* [ ] API documentation using Swagger/OpenAPI
-* [ ] Production monitoring
+Integrated Groq LLM APIs with retrieved financial records and conversation history to generate personalized responses.
 
+### 💬 Persistent Conversations
+
+Implemented MongoDB-backed chat sessions, saved conversations, message persistence, and pagination to support continuous conversations.
+
+### 📊 Data-Driven Financial Insights
+
+Generated financial summaries, spending analysis, and predictions using users' income and expense records.
+
+### 🧱 Modular Backend Architecture
+
+Separated financial business logic, authentication, analytics, AI orchestration, and retrieval functionality into dedicated components.
 
 ---
 
-# 🏆 Project Highlights
-
-### 🔐 Secure Authentication
-
-JWT-based authentication protects user-specific financial data.
-
-### 📊 Data-Driven Dashboard
-
-Users can quickly understand their income, expenses, balance, and budget utilization.
-
-### 🎯 Budget Management
-
-Category-based budgets help users control and monitor spending.
-
-### 📈 Financial Analytics
-
-Transaction data is transformed into meaningful visual analytics.
-
-### 🤖 AI-Powered Insights
-
-AI features provide users with natural-language financial analysis, projections, and budget recommendations.
-
-### 🧱 Clean Architecture
-
-The backend separates controllers, services, repositories, DTOs, entities, security, analytics, and AI functionality.
-
----
-
-# 👨‍💻 Author
+## 👨‍💻 Author
 
 **Rishit Koshta**
 
 B.Tech Computer Science & Engineering
 
-* GitHub: [Rishit-Koshta](https://github.com/Rishit-Koshta)
-* LinkedIn: [Rishit Koshta](https://linkedin.com/in/rishit-koshta)
+- GitHub: [Rishit-Koshta](https://github.com/Rishit-Koshta)
+- LinkedIn: [Rishit Koshta](https://linkedin.com/in/rishit-koshta)
 
 ---
 
-# ⭐ Support
+## ⭐ Support
 
 If you found this project useful, consider giving the repository a ⭐.
 
-## Repository
-
-https://github.com/Rishit-Koshta/Finly
+**Repository:** [Finly — AI-Powered Personal Finance Assistant](https://github.com/Rishit-Koshta/Finly)
 
 ---
 
-# 📄 License
+## 📄 License
 
 This project is intended for educational and personal use.
