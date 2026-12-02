@@ -26,12 +26,16 @@ export function AuthProvider({ children }) {
     if (userId) loadProfile(userId);
   }, [userId, loadProfile]);
 
-  const login = async (email, password) => {
-    const data = await loginUser({ email, password });
+  const completeLogin = useCallback((data) => {
     localStorage.setItem("accessToken", data.accessToken);
     localStorage.setItem("refreshToken", data.refreshToken);
     localStorage.setItem("userId", data.userId);
     setUserId(data.userId);
+  }, []);
+
+  const login = async (email, password) => {
+    const data = await loginUser({ email, password });
+    completeLogin(data);
     return data;
   };
 
@@ -50,7 +54,15 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ userId, profile, loadingProfile, isAuthenticated: Boolean(userId), login, logout }}
+      value={{
+        userId,
+        profile,
+        loadingProfile,
+        isAuthenticated: Boolean(userId),
+        login,
+        completeLogin,
+        logout,
+      }}
     >
       {children}
     </AuthContext.Provider>

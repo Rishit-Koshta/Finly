@@ -5,6 +5,7 @@ import { registerUser } from "../api/auth";
 import { useToast } from "../context/ToastContext";
 import { extractErrorMessage } from "../utils/apiError";
 import AuthShell from "../components/AuthShell";
+import GoogleLoginButton from "../components/GoogleLoginButton";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -96,6 +97,12 @@ export default function Register() {
           {submitting ? "Creating…" : "Create account"}
         </button>
       </form>
+
+      <div className="relative my-5 text-center text-xs uppercase tracking-[0.15em] text-ink-700/45">
+        <span className="bg-canvas-50 px-3">or</span>
+        <span aria-hidden="true" className="absolute left-0 right-0 top-1/2 -z-10 border-t border-ink-700/15" />
+      </div>
+      <GoogleLoginButton />
 
       <p className="text-sm text-ink-700/55 mt-7 text-center">
         Already keeping a ledger?{" "}

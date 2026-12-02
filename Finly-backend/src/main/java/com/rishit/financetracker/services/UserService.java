@@ -34,7 +34,8 @@ public class UserService {
         Users user = userRepository.findByEmail(dto.getEmail())
                 .orElseThrow(() -> new ResourceNotFoundException("Invalid email or password"));
 
-        if (!passwordEncoder.matches(dto.getPassword(), user.getPassword())) {
+        if (user.getPassword() == null || dto.getPassword() == null
+                || !passwordEncoder.matches(dto.getPassword(), user.getPassword())) {
             throw new BadRequestException("Invalid email or password");
         }
 
@@ -44,6 +45,18 @@ public class UserService {
 
         return new LoginResponseDTO(accessToken, refreshToken.getToken(), user.getId());
 
+    }
+
+    public LoginResponseDTO loginWithGoogle(String email, String name) {
+        Users user = userRepository.findByEmail(email)
+                .orElseGet(() -> userRepository.save(Users.builder()
+                        .name(name == null || name.isBlank() ? email : name)
+                        .email(email)
+                        .build()));
+
+        String accessToken = jwtUtil.generateToken(user.getId(), user.getEmail());
+        RefreshToken refreshToken = refreshTokenService.createRefreshToken(user.getId());
+        return new LoginResponseDTO(accessToken, refreshToken.getToken(), user.getId());
     }
 
     //refrresh token method

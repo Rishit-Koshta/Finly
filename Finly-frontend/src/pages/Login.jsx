@@ -1,19 +1,23 @@
 import { LogIn } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { extractErrorMessage } from "../utils/apiError";
 import AuthShell from "../components/AuthShell";
+import GoogleLoginButton from "../components/GoogleLoginButton";
 
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const toast = useToast();
+  const [searchParams] = useSearchParams();
 
   const [form, setForm] = useState({ email: "", password: "" });
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() =>
+    searchParams.has("oauthError") ? "Google sign-in couldn't be completed. Please try again." : ""
+  );
 
   const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -82,6 +86,12 @@ export default function Login() {
           {submitting ? "Opening…" : "Sign in"}
         </button>
       </form>
+
+      <div className="relative my-5 text-center text-xs uppercase tracking-[0.15em] text-ink-700/45">
+        <span className="bg-canvas-50 px-3">or</span>
+        <span aria-hidden="true" className="absolute left-0 right-0 top-1/2 -z-10 border-t border-ink-700/15" />
+      </div>
+      <GoogleLoginButton />
 
       <p className="text-sm text-ink-700/55 mt-7 text-center">
         New here?{" "}

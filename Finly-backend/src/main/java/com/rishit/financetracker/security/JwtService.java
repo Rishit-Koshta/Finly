@@ -15,7 +15,7 @@ public class JwtService {
         return Keys.hmacShaKeyFor(SECRET.getBytes());
     }
 
-    // ✅ Validate + extract userId (or email)
+    //  Validate + extract userId (or email)
     public String validateToken(String token) {
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())

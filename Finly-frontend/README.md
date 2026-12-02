@@ -31,6 +31,35 @@ The API base URL is set in `src/api/client.js` (`BASE_URL`), currently pointing 
 Start the backend first (`./mvnw spring-boot:run` from the FinanceTracker project), then
 run the frontend.
 
+## Google OAuth sign-in
+
+Google sign-in uses the backend OAuth callback and returns the app's normal JWT session
+to `/oauth/callback`. Configure a Google OAuth client in the Google Cloud Console:
+
+1. Select or create a Google Cloud project, then configure the OAuth consent screen
+   (app name, support email, audience, and test users if the app is in testing).
+2. Create an OAuth client ID with application type **Web application**.
+3. Add this authorized redirect URI exactly:
+   `http://localhost:8080/login/oauth2/code/google`
+4. Set the client ID and secret as backend environment variables, then start the backend.
+   Do not put the client secret in the frontend. The frontend is not using Google's
+   JavaScript SDK, so no authorized JavaScript origin is needed.
+
+PowerShell example:
+
+```powershell
+# Run from the repository root.
+$env:SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENTID = "your-client-id"
+$env:SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENTSECRET = "your-client-secret"
+$env:FINLY_FRONTEND_URL = "http://localhost:5173"
+.\Finly-backend\mvnw.cmd -f Finly-backend\pom.xml spring-boot:run
+```
+
+The backend OAuth properties and scopes are documented in
+`../Finly-backend/src/main/resources/application.properties.example`. For deployment,
+register the production backend callback URL in Google Cloud Console and set
+`FINLY_FRONTEND_URL` to the deployed frontend origin.
+
 ## Structure
 
 - `src/api/` — one file per backend resource (auth, transactions, budgets, analytics, insights),

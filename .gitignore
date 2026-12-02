@@ -26,9 +26,23 @@ out/
 # ENVIRONMENT & SECRETS
 # =========================
 .env
+.env.*
+!.env.example
 *.local
 application.properties
 application.yml
+Finly-ai-service/data/
+
+# =========================
+# PYTHON
+# =========================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # =========================
 # LOGS

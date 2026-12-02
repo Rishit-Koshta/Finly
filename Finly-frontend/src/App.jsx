@@ -11,6 +11,7 @@ import Transactions from "./pages/Transactions";
 import Budgets from "./pages/Budgets";
 import Analytics from "./pages/Analytics";
 import Insights from "./pages/Insights";
+import OAuthCallback from "./pages/OAuthCallback";
 import NotFound from "./pages/NotFound";
 
 function AppShell({ children }) {
@@ -27,6 +28,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/oauth/callback" element={<OAuthCallback />} />
 
       <Route
         path="/login"
